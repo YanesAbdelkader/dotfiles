@@ -108,16 +108,16 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # -----------------------------
 # Aliases
 # -----------------------------
-alias ls='la --color=auto'
+alias ls='ls --color=auto'
 alias c='clear'
 alias info='fastfetch'
 
-# DNF
-alias install='sudo dnf install'
-alias update='sudo dnf update'
-alias remove='sudo dnf remove'
-alias search='dnf search'
-alias clean='sudo dnf clean all'
+# Pacman
+alias install='sudo pacman -S'
+alias update='sudo pacman -Syu'
+alias remove='sudo pacman -Rs'
+alias search='pacman -Ss'
+alias clean='sudo pacman -Sc'
 
 # Git
 alias gin='git init'
@@ -130,6 +130,9 @@ alias clone='git clone'
 
 # Dev
 alias dev='cd ~/Code'
+
+# File explorer
+alias e='yazi'
 
 # -----------------------------
 # Integrations

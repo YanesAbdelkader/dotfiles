@@ -11,16 +11,16 @@ set $down Down
 set $up Up
 set $right Right
 
+set $editor code
+set $terminal alacritty
+set $file_manager thunar
+set $browser zen-browser
 set $lockscreen swaylock
+set $launcher fuzzel show menu
 set $kill_waybar killall -9 waybar && waybar
 set $theme "$HOME/.config/fuzzel/scripts/theming.sh"
-set $power "$HOME/.config/fuzzel/scripts/powermenu.sh"
-
-set $launcher fuzzel show menu
-set $terminal alacritty
-set $file_manager nautilus
-set $browser zen-browser
-set $editor code
+set $power "$HOME/.config/fuzzel/scripts/power_menu.sh"
+set $window_switch "$HOME/.config/fuzzel/scripts/window_switcher.sh"
 set $screenshot grim -g "$(slurp)" ~/Pictures/Screenshots/screenshot-$(date +%s).png
 
 ### Output
@@ -40,11 +40,11 @@ client.urgent           $color9 $color9 $foreground $color3 $color9
 client.placeholder      $background $background $foreground $color3 $background
 
 # Window rules
-for_window [class="discord"] move container to workspace number 5;opacity 0.95
-for_window [class="Spotify"] move container to workspace number 6;opacity 0.95
+for_window [app_id="thunar"] opacity 0.95
 for_window [app_id="zen"] move container to workspace number 3; opacity 0.95
 for_window [app_id="code"] move container to workspace number 2; opacity 0.95
-for_window [app_id="org.gnome.Nautilus"] opacity 0.95
+for_window [class="discord"] move container to workspace number 4;opacity 0.95
+for_window [app_id="spotify"] move container to workspace number 5;opacity 0.95
 
 ### Input configuration
 input "DLL07A0:01 044E:120B" {
@@ -53,33 +53,36 @@ input "DLL07A0:01 044E:120B" {
 
 ### Key Bindings
 bindsym $mod+q kill
-bindsym $mod+Shift+Return floating toggle
 floating_modifier $mod
 floating_modifier $mod normal
-bindsym $mod+F5 exec $kill_waybar &
-bindsym Alt+F4 exec $kill_waybar && swaymsg  reload &
 bindsym $mod+l exec $lockscreen
-bindsym $mod+Shift+t exec $theme
 bindsym $mod+Shift+p exec $power
+bindsym $mod+Shift+t exec $theme
+bindsym Alt+Tab exec $window_switch
+bindsym $mod+F5 exec $kill_waybar &
+bindsym $mod+Shift+Return floating toggle
+bindsym Alt+F4 exec $kill_waybar && swaymsg  reload &
 
 # launching apps
-bindsym $mod+r exec $launcher
-bindsym $mod+e exec $file_manager
+bindsym $mod+d exec discord
 bindsym $mod+w exec $browser
+bindsym $mod+r exec $launcher
 bindsym $mod+Space exec $editor
+bindsym $mod+e exec $file_manager
 bindsym $mod+Return exec $terminal
+bindsym $mod+s exec spotify-launcher
 bindsym $mod+Shift+s exec $screenshot
 
 # focus and moveing windows
-bindsym $mod+$left focus left
-bindsym $mod+$down focus down
-bindsym $mod+$up focus up
-bindsym $mod+$right focus right
-bindsym $mod+Shift+$left move left
-bindsym $mod+Shift+$down move down
-bindsym $mod+Shift+$up move up
-bindsym $mod+Shift+$right move right
 bindsym $mod+f fullscreen
+bindsym $mod+$up focus up
+bindsym $mod+$down focus down
+bindsym $mod+$left focus left
+bindsym $mod+$right focus right
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$right move right
 bindsym Ctrl+ALt+$left exec swaymsg workspace prev
 bindsym Ctrl+Alt+$right exec swaymsg workspace next
 
@@ -119,11 +122,12 @@ exec swayidle -w \
 
 ### Startup Applications
 exec_always {
-    gsettings set $gnome-schema gtk-theme 'Dracula'
-    gsettings set $gnome-schema icon-theme 'dracula-icons-circle'
-    gsettings set $gnome-schema cursor-theme 'Borealis-cursors'
-    gsettings set $gnome-schema font-name 'Noto Sans Mono 10'
+    waybar &
+    ollama serve &
     swaybg -i $wallpaper -m fill
+    gsettings set $gnome-schema font-name 'Noto Sans Mono 10'
+    systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 }
 exec gsettings set org.gnome.desktop.interface icon-theme "dracula-icons-circle"
 

@@ -1,24 +1,20 @@
-# Fedora Sway Dotfiles
+# Arch Sway Dotfiles
 
-Personal dotfiles for a clean, opinionated Fedora Sway Spin setup.
+Personal dotfiles for a clean, opinionated Arch Sway setup.
 
-you can get the distro from here : [fedora-sway-43](https://fedoraproject.org/spins/sway/download/)
+you can get the distro from here : [Endeavour-OS](https://endeavouros.com/)
 
 ---
 
 ## Prerequisites
 
+Update the system:
+
+```bash
+sudo pacman -Syu
+```
+
 Clone the repository:
-
-make sure you have git installed
-
-```bash
-sudo dnf install git -y
-```
-
-```bash
-git -v
-```
 
 ```bash
 git clone https://github.com/YanesAbdelkader/dotfiles.git ~/.dotfiles
@@ -28,15 +24,6 @@ git clone https://github.com/YanesAbdelkader/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ```
 
-Update the system (replace DNF config, then update):
-
-```bash
-sudo mv -i ~/.dotfiles/dnf.conf /etc/dnf/dnf.conf
-```
-
-```bash
-sudo dnf update -y
-```
 
 ---
 
@@ -44,84 +31,18 @@ sudo dnf update -y
 
 Core packages:
 
+### 1- using pacman :
 ```bash
-sudo dnf install -y zsh fzf zoxide alacritty fuzzel gdm grim slurp nautilus dunst fastfetch python3-pip
+sudo pacman -S zsh fzf zoxide yazi alacritty fuzzel grim slurp dunst thunar fastfetch python-pywal sway swaylock waybar btop mpv
 ```
+### 2- using yay :
 
-Pywal:
+you can install it from here => [YAY](https://github.com/Jguer/yay)
 
-```bash
-pip install pywal
-```
-
-Enable RPM Fusion :
-
-https://rpmfusion.org/Configuration
-
-Adding Flatpaks :
-
-https://flatpak.org/setup/Fedora
-
-Change Hostname :
-```bash
-sudo hostnamectl set-hostname "your-custom-hostname"
-```
-
----
-
-## Visual Studio Code
+then : 
 
 ```bash
-sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
-```
-
-```bash
-sudo tee /etc/yum.repos.d/vscode.repo > /dev/null <<'EOF'
-[code]
-name=Visual Studio Code
-baseurl=https://packages.microsoft.com/yumrepos/vscode
-enabled=1
-gpgcheck=1
-gpgkey=https://packages.microsoft.com/keys/microsoft.asc
-EOF
-```
-
-```bash
-sudo dnf check-update
-```
-
-```bash
-sudo dnf install -y code
-```
-
----
-
-## Nerd Font
-
-JetBrainsMono Nerd Font is required (Waybar, icons, prompts).
-
-```bash
-mkdir -p ~/.local/share/fonts
-```
-
-```bash
-cd ~/.local/share/fonts
-```
-
-```bash
-curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
-```
-
-```bash
-unzip JetBrainsMono.zip
-```
-
-```bash
-rm JetBrainsMono.zip
-```
-
-```bash
-fc-cache -fv
+yay -S zen-browser-bin visual-studio-code-bin localsend-bin 
 ```
 
 ---
@@ -141,7 +62,7 @@ chsh -s "$(which zsh)"
 Create required directories:
 
 ```bash
-mkdir -p ~/.config/alacritty ~/.config/sway ~/.config/waybar ~/.config/fuzzel ~/.config/swaylock ~/Pictures/Screenshots
+mkdir -p ~/Pictures/Screenshots ~/Code
 ```
 
 Move dotfiles into place (overwrites existing files):
@@ -188,61 +109,3 @@ You can get wallpapers from here:
 https://github.com/YanesAbdelkader/wallpapers.git
 
 ---
-
-## Node Version Manager (nvm)
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-```
-
-```bash
-. "$HOME/.nvm/nvm.sh"
-```
-
-```bash
-nvm install 24
-```
-
-```bash
-node -v
-```
-
-```bash
-npm -v
-```
-
----
-
-## PHP & Composer (Laravel)
-
-Install PHP:
-
-```bash
-sudo dnf install -y php
-```
-
-Install Composer:
-
-```bash
-php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-```
-
-```bash
-php -r "if (hash_file('sha384', 'composer-setup.php') === 'c8b085408188070d5f52bcfe4ecfbee5f727afa458b2573b8eaaf77b3419b0bf2768dc67c86944da1544f06fa544fd47') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
-```
-
-```bash
-php composer-setup.php
-```
-
-```bash
-php -r "unlink('composer-setup.php');"
-```
-
-```bash
-sudo mv composer.phar /usr/local/bin/composer
-```
-
-```bash
-composer global require laravel/installer
-```

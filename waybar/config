@@ -21,7 +21,7 @@
   ],
   "custom/power": {
     "format": "⏻ ",
-    "on-click": "$HOME/.config/fuzzel/scripts/powermenu.sh",
+    "on-click": "$HOME/.config/fuzzel/scripts/power_menu.sh",
     "tooltip": false
   },
   "sway/workspaces": {
